@@ -25,13 +25,13 @@ const PropertyPlanList: React.FC<Props> = ({ plans, isError, isLoading }) => {
           >
             <div className="w-[70%]">
               <p className="font-semibold text-gray-500 text-xs md:text-sm truncate">
-                {plan.property.name}
+                {plan.property?.name}
               </p>
-              <p className="text-xs text-gray-500">{plan.property.size} SQ m</p>
+              <p className="text-xs text-gray-500">{plan.property?.size} SQ m</p>
             </div>
             <div className="text-right w-[27%]">
               <p className="font-bold text-black text-sm truncate">
-                {formatPrice(plan.property.price)}
+                {formatPrice(plan.property?.price)}
               </p>
               <div className="mt-1 h-1 bg-adron-green-200 rounded-full w-full overflow-hidden">
                 <div
