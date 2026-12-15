@@ -30,7 +30,7 @@ const PropertyList: React.FC<PropertyListProps> = ({
         {properties.map((plan) => (
           <PropertyCardProgress
             payment_type={plan.plan?.payment_type}
-            subscription_form={plan.property.initial_deposit}
+            subscription_form={plan.property?.initial_deposit}
             createdAt={plan.created_at}
             key={plan.id}
             user_property_id={plan.id}
