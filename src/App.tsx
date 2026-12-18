@@ -76,7 +76,6 @@ function App() {
   return (
     <ErrorBoundary>
       <Providers>
-        {/* <AnalyticsTracker /> */}
         <FacebookMetaScript />
         <AllRoutes />
         <NetworkStatusBar />
