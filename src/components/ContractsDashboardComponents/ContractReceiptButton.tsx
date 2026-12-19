@@ -21,17 +21,10 @@ const ContractReceiptButton = ({
 
     try {
       setIsLoading(true);
-      const receipt = await getContractTransactionReceipt(id);
-      if (!receipt.download_url) {
-        showToast("Could not generate receipt", "error");
-        return;
+      const blob = await getContractTransactionReceipt(id);
+      if (blob.type && blob.type.includes("application/json")) {
+        throw new Error("Could not generate receipt");
       }
-
-      const response = await fetch(receipt.download_url);
-      if (!response.ok) {
-        throw new Error("Download failed");
-      }
-      const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       const safeRef = (reference || String(id)).replace(/[^A-Za-z0-9_-]/g, "");
