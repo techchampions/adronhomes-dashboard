@@ -136,8 +136,10 @@ export const getPaymentReciept = async (
 };
 export const getContractTransactionReceipt = async (
   id: number | string
-): Promise<TransactionRecieptResponse> => {
-  const res = await apiClient.get(`/get-receipt/contract/${id}`);
+): Promise<Blob> => {
+  const res = await apiClient.get(`/get-receipt/contract/${id}`, {
+    responseType: "blob",
+  });
   return res.data;
 };
 
