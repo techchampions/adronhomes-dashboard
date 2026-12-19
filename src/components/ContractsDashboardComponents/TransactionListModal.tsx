@@ -5,6 +5,7 @@ import { useModalStore } from "../../zustand/useModalStore";
 import ApiErrorBlock from "../ApiErrorBlock";
 import NotFound from "../NotFound";
 import SmallLoader from "../SmallLoader";
+import ContractReceiptButton from "./ContractReceiptButton";
 import ContractTransactionSummary from "./ContractTransactionSummary";
 
 const ContractTransactionList = () => {
@@ -24,7 +25,7 @@ const ContractTransactionList = () => {
           onClick={() =>
             modal.openModal(<ContractTransactionSummary item={item} />)
           }
-          className={`hidden cursor-pointer md:grid grid-cols-9 justify-between items-center p-4  `}
+          className={`hidden cursor-pointer md:grid grid-cols-10 justify-between items-center p-4  `}
         >
           <div className="border rounded-full flex justify-center items-center h-4 w-4 p-2 text-sm">
             {i + 1}
@@ -57,6 +58,10 @@ const ContractTransactionList = () => {
               {formatPrice(item.TransactionAmount || 0)}
             </div>
           </div>
+          <ContractReceiptButton
+            id={item.id}
+            reference={item.TransactionReference}
+          />
         </div>
         <div
           className="odd:bg-gray-100 rounded-2xl p-2 space-y-2 md:hidden"
@@ -102,6 +107,10 @@ const ContractTransactionList = () => {
                 {item.TransactionDescription}
               </div>
             </div>
+            <ContractReceiptButton
+              id={item.id}
+              reference={item.TransactionReference}
+            />
           </div>
         </div>
       </div>
