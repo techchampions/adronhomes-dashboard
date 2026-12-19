@@ -1,6 +1,7 @@
 import React from "react";
 import { Transaction } from "../../data/types/ContractTypes";
 import { formatPrice } from "../../data/utils";
+import ContractReceiptButton from "./ContractReceiptButton";
 interface Props {
   item: Transaction;
 }
@@ -37,6 +38,12 @@ const ContractTransactionSummary: React.FC<Props> = ({ item }) => {
             {item.TransactionDate || "..."}
           </div>
         </div>
+      </div>
+      <div className="mt-4 flex justify-end">
+        <ContractReceiptButton
+          id={item.id}
+          reference={item.TransactionReference}
+        />
       </div>
     </div>
   );
